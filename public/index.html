@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheInk — A Blogging Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── NAVIGATION ──────────────────────────────────────────────────────────── -->
+<nav class="nav">
+  <div class="nav-logo" onclick="goHome()">The<span>Ink</span></div>
+  <div class="nav-actions" id="nav-actions"></div>
+</nav>
+
+<!-- ─── AUTH PAGE ───────────────────────────────────────────────────────────── -->
+<div class="page active" id="page-auth">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-title" id="auth-title">Welcome back</div>
+      <div class="auth-sub"   id="auth-sub">Sign in to your account</div>
+      <div id="auth-error" class="error-msg" style="display:none"></div>
+
+      <div id="signup-fields" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Full name</label>
+          <input class="form-input" id="reg-name" placeholder="Jane Doe" type="text">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-input" id="auth-email" placeholder="you@example.com" type="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="auth-password" placeholder="••••••••" type="password" onkeydown="if(event.key==='Enter')handleAuth()">
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;padding:11px" id="auth-btn" onclick="handleAuth()">Sign in</button>
+
+      <div class="auth-switch" id="auth-switch">
+        Don't have an account? <a onclick="toggleAuth()">Create one</a>
+      </div>
+
+      <div class="demo-hint">
+        <strong>Demo accounts:</strong><br>
+        elena@example.com · james@example.com · priya@example.com<br>
+        Password for all: <code>pass123</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── HOME / FEED PAGE ─────────────────────────────────────────────────────── -->
+<div class="page" id="page-home">
+  <div class="feed-layout">
+    <main class="feed-main">
+      <div class="feed-header">
+        <div class="section-title">Latest stories</div>
+        <button class="btn btn-primary btn-sm" onclick="goEditor()">+ Write</button>
+      </div>
+      <div id="posts-list"><div class="loading"><div class="spinner"></div> Loading stories…</div></div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">Trending</div>
+        <div id="trending-list"></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title">About TheInk</div>
+        <p style="font-size:13px;color:var(--ink3);line-height:1.65">
+          TheInk is a place for thoughtful writing. Share ideas, stories,
+          and expertise with readers who care.
+        </p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ─── POST DETAIL PAGE ─────────────────────────────────────────────────────── -->
+<div class="page" id="page-post">
+  <div class="post-detail-wrap">
+    <button class="back-btn" onclick="goHome()">← Back to stories</button>
+    <div id="post-detail-content"></div>
+
+    <div class="comments-section">
+      <div class="comments-title" id="comments-count-title">Comments</div>
+
+      <div class="comment-form" id="comment-form-wrap">
+        <textarea id="comment-input" placeholder="Share your thoughts…"></textarea>
+        <div class="comment-form-footer">
+          <button class="btn btn-primary btn-sm" onclick="submitComment()">Post comment</button>
+        </div>
+      </div>
+
+      <div id="comments-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── EDITOR PAGE ───────────────────────────────────────────────────────────── -->
+<div class="page" id="page-editor">
+  <div class="editor-wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem">
+      <button class="back-btn" onclick="goHome()">← Discard</button>
+      <span id="editing-label" style="font-size:13px;color:var(--ink3)"></span>
+    </div>
+
+    <input  class="editor-title-input" id="editor-title" placeholder="Your story title…" type="text">
+    <input  class="editor-tag-input"   id="editor-tag"   placeholder="Tag  (e.g. Technology, Culture, Health…)" type="text">
+    <textarea class="editor-body"      id="editor-body"  placeholder="Tell your story…"></textarea>
+
+    <div id="ai-hint-box" class="ai-hint" style="display:none"></div>
+
+    <div class="editor-actions">
+      <button class="btn btn-outline btn-sm" onclick="getAISuggestion()">✦ AI suggestions</button>
+      <button class="btn btn-primary" id="publish-btn" onclick="publishPost()">Publish story</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TOAST ────────────────────────────────────────────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
